@@ -1,0 +1,31 @@
+# Home Assistant app manifest (Supervisor). Validated by scripts/check-manifest.js.
+# Field reference: https://developers.home-assistant.io/docs/add-ons/configuration
+name: DomuFrame
+version: '0.10.0'
+slug: domuframe
+description: Lightweight household displays for calendars, notices, weather and energy
+url: https://github.com/pjanning/domuframe
+arch:
+  - amd64
+startup: application
+boot: auto
+stage: experimental
+ingress: true
+ingress_port: 8099
+panel_icon: mdi:calendar-clock
+panel_title: DomuFrame
+# Supervisor provides SUPERVISOR_TOKEN for http://supervisor/core/api.
+# Reads calendars and states; calls only allowlisted services for
+# configured action buttons (ADR 0012).
+homeassistant_api: true
+ports:
+  8090/tcp: null
+ports_description:
+  8090/tcp: Display HTTP interface (LAN only, optional)
+# Settings live in the per-app config folder (/config in the container,
+# addon_configs/<slug>/ on the host) so they can be edited directly (ADR 0008).
+map:
+  - type: addon_config
+    read_only: false
+options: {}
+schema: {}

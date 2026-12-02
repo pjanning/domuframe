@@ -1,0 +1,104 @@
+# Continuous integration: lint, unit/integration tests, legacy and budget
+# gates, manifest validation, browser E2E, container build and smoke test.
+# Permissions are read-only; nothing is published.
+# TODO(release-engineering): pin actions to reviewed commit SHAs once the
+# repository owner is known (docs/STATUS.md, open item).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Lint and test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: domuframe
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.13.0
+          cache: npm
+          cache-dependency-path: domuframe/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run check:legacy
+      - run: npm run check:budget
+      - run: npm run check:manifest
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: domuframe/playwright-report
+          retention-days: 7
+
+  container:
+    name: Container build and smoke test (amd64)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image (app directory is the only build context)
+        run: docker build --pull --build-arg BUILD_VERSION=ci --build-arg BUILD_ARCH=amd64 -t domuframe:ci domuframe
+      - name: Smoke test (development runtime, mock data)
+        run: |
+          docker run -d --name df-dev --read-only --tmpfs /data --cap-drop ALL --security-opt no-new-privileges \
+            -e DOMUFRAME_RUNTIME=dev -e DOMUFRAME_DATA_DIR=/data -e DOMUFRAME_BIND_HOST=0.0.0.0 \
+            -p 127.0.0.1:18090:8090 domuframe:ci
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:18090/readyz && break; sleep 1; done
+          curl -fsS http://127.0.0.1:18090/readyz | grep -q '"ok"'
+          curl -fsS -o /dev/null http://127.0.0.1:18090/display/flur
+          curl -fsS http://127.0.0.1:18090/api/v1/displays/flur/snapshot | grep -q '"schemaVersion":1'
+          docker logs df-dev
+      - name: Smoke test (app runtime, ingress source restriction)
+        run: |
+          docker run -d --name df-app --read-only --tmpfs /data --tmpfs /config --cap-drop ALL --security-opt no-new-privileges \
+            -e SUPERVISOR_TOKEN=ci-dummy-not-a-secret -p 127.0.0.1:28090:8090 -p 127.0.0.1:28099:8099 domuframe:ci
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:28090/healthz && break; sleep 1; done
+          curl -fsS -o /dev/null http://127.0.0.1:28090/display/flur
+          # Requests not originating from 172.30.32.2 must be rejected by the admin listener.
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:28099/)" = "403"
+          # Development overrides are refused in the app runtime.
+          ! docker run --rm -e SUPERVISOR_TOKEN=x -e DOMUFRAME_ADMIN_ALLOW=any domuframe:ci
+          docker logs df-app
+      - if: always()
+        run: docker rm -f df-dev df-app || true
+
+  arm64:
+    name: Container build and smoke test (aarch64, emulated)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - name: Build arm64 image
+        run: docker buildx build --platform linux/arm64 --build-arg BUILD_ARCH=aarch64 --load -t domuframe:arm64 domuframe
+      - name: Smoke test under emulation (app runtime)
+        run: |
+          docker run -d --name df-arm --platform linux/arm64 --read-only --tmpfs /data --tmpfs /config --cap-drop ALL \
+            -e SUPERVISOR_TOKEN=ci-dummy-not-a-secret -p 127.0.0.1:38090:8090 -p 127.0.0.1:38099:8099 domuframe:arm64
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:38090/healthz && break; sleep 2; done
+          test "$(docker exec df-arm uname -m)" = "aarch64"
+          curl -fsS -o /dev/null http://127.0.0.1:38090/display/flur
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:38099/)" = "403"
+          docker logs df-arm
+      - if: always()
+        run: docker rm -f df-arm || true

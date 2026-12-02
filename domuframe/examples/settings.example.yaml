@@ -1,0 +1,116 @@
+# DomuFrame settings — schema version 1.
+# Copied to /data/settings.yaml on first start of the Home Assistant app.
+# All entity IDs and names are synthetic placeholders. See docs/user/configuration.md.
+version: 1
+
+server:
+  # Ports apply to local development only; the Home Assistant app uses the
+  # manifest ports (display 8090, ingress 8099).
+  displayPort: 8090
+  adminPort: 8099
+  locale: de-DE            # de-DE, de-AT, de-CH, en-GB, en-US …
+  timezone: Europe/Berlin
+
+homeAssistant:
+  # "mock" serves deterministic synthetic data. Live data ("supervisor")
+  # arrives with milestone M2 and is rejected by this version.
+  mode: mock
+  polling:
+    calendarsSeconds: 60
+    sensorsSeconds: 30
+    weatherSeconds: 300
+  requestTimeoutSeconds: 10
+  maxConcurrency: 4
+  horizonMonths: 12
+
+calendars:
+  - id: person_a
+    entity: calendar.person_a
+    label: Person A
+    color: '#60a5fa'
+  - id: person_b
+    entity: calendar.person_b
+    label: Person B
+    color: '#c084fc'
+  - id: family
+    entity: calendar.familie
+    label: Familie
+    color: '#6ee7b7'
+  - id: waste
+    entity: calendar.abfall
+    label: Abfall
+    role: waste
+    color: '#e5b96c'
+
+weather:
+  entity: weather.home
+
+sensors:
+  - id: room_temp
+    entity: sensor.wohnzimmer_temperatur
+    label: Wohnzimmer
+    decimals: 1
+    icon: thermometer
+  - id: pv_power
+    entity: sensor.pv_leistung
+    label: Solarleistung
+    decimals: 1
+    icon: bolt
+  - id: battery_soc
+    entity: sensor.batterie_soc
+    label: Speicher
+    decimals: 0
+    icon: battery
+
+alerts:
+  - id: waste_reminder
+    type: waste_tomorrow
+    calendar: waste
+    showAfter: '17:00'
+    priority: 80
+  - id: next_event
+    type: upcoming_event
+    withinMinutes: 30
+    priority: 60
+  - id: washing_done
+    type: entity_equals
+    entity: sensor.waschmaschine_status
+    value: finished
+    title: Waschmaschine fertig
+    icon: washer
+    priority: 70
+  - id: grid_export
+    type: numeric_threshold
+    entity: sensor.netzeinspeisung
+    above: 2000
+    unit: W
+    title: Hohe Einspeisung
+    text: Guter Zeitpunkt für große Verbraucher
+    icon: bolt
+    priority: 40
+
+displays:
+  flur:
+    orientation: portrait
+    defaultMode: month
+    allowedModes: [month, week, standby]
+    idleSeconds: 120
+    theme: dark
+    calendars: [person_a, person_b, family, waste]
+    sensors: [room_temp, pv_power, battery_soc]
+    alerts: [waste_reminder, next_event, washing_done, grid_export]
+    night: {start: '22:30', end: '06:30'}
+  kueche:
+    orientation: landscape
+    defaultMode: standby
+    allowedModes: [month, week, standby]
+    idleSeconds: 120
+    theme: dark
+    calendars: [family, waste]
+    sensors: [pv_power, battery_soc]
+    alerts: [waste_reminder, washing_done]
+    upcomingLimit: 4
+    night: {start: '23:00', end: '06:00'}
+    cast:
+      enabled: true
+      mediaPlayer: media_player.nest_hub_kueche

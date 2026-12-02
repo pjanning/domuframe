@@ -1,0 +1,4 @@
+<!-- Archived: the original start task given to the coding agent when the project was bootstrapped from the specification pack. Kept for traceability; not maintained. -->
+
+# Initial coding task
+Implement DomuFrame following AGENTS.md and the complete docs directory. First inspect the repository, write the short architecture and compatibility ADRs, establish the native HA app layout, CI and documentation skeleton. Then build milestone M0/M1 as a runnable vertical slice with mock data, native app package, all three responsive display modes and a local development command. Run tests and report measured results, commands, URLs and hardware validation still needed. Do not proceed to live actions before the security gate. Do not publish or create external resources. Keep all later milestones in the roadmap, not as empty fake implementations.

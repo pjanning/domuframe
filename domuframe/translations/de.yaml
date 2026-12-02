@@ -1,0 +1,4 @@
+# Supervisor-UI-Texte (Einstellungen werden in der DomuFrame-Verwaltung gepflegt, nicht hier).
+configuration: {}
+network:
+  8090/tcp: Display-HTTP-Schnittstelle für Tablets und Browser im lokalen Netz. Deaktiviert lassen, wenn nicht benötigt.

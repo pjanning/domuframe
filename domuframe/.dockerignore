@@ -1,0 +1,14 @@
+node_modules
+.dev-data
+tests
+scripts
+test-results
+playwright-report
+playwright.config.js
+eslint.config.js
+*.md
+icon.png
+logo.png
+translations
+config.yaml
+.git*

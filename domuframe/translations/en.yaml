@@ -1,0 +1,4 @@
+# Supervisor UI texts (options are managed in the DomuFrame admin UI, not here).
+configuration: {}
+network:
+  8090/tcp: Display HTTP interface for tablets and browsers in the local network. Leave disabled if not needed.

@@ -1,0 +1,30 @@
+# Local development with mock data only. Not a production deployment path:
+# the supported deployment is the Home Assistant app (domuframe/config.yaml).
+# Ports are bound to localhost on the host.
+services:
+  domuframe:
+    build:
+      context: ./domuframe
+    image: domuframe:dev
+    environment:
+      DOMUFRAME_RUNTIME: dev
+      DOMUFRAME_DATA_DIR: /data
+      DOMUFRAME_BIND_HOST: 0.0.0.0
+      # Inside the container the admin request source is the Docker gateway;
+      # the host-side port binding below restricts access to localhost.
+      DOMUFRAME_ADMIN_ALLOW: any
+    ports:
+      - "127.0.0.1:8090:8090"
+      - "127.0.0.1:8099:8099"
+    volumes:
+      - domuframe-dev-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  domuframe-dev-data:

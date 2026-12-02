@@ -1,0 +1,6 @@
+# Home Assistant app repository manifest.
+# Add this URL in Home Assistant: Settings → Apps → App store → ⋮ →
+# Repositories (available once the repository is public).
+name: DomuFrame
+url: https://github.com/pjanning/domuframe
+maintainer: Patrick Janning <7136311+pjanning@users.noreply.github.com>

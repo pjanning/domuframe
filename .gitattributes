@@ -1,0 +1,13 @@
+# Normalize line endings to LF in the repository and working tree.
+# The app runs in a Linux container (Home Assistant Supervisor).
+* text=auto eol=lf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary

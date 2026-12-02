@@ -1,0 +1,42 @@
+{
+  "name": "domuframe",
+  "version": "0.10.0",
+  "private": true,
+  "description": "Native Home Assistant app for lightweight household displays",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pjanning/domuframe.git",
+    "directory": "domuframe"
+  },
+  "homepage": "https://github.com/pjanning/domuframe",
+  "engines": {
+    "node": ">=24.0.0 <25"
+  },
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "dev": "node --watch-path=src --watch-path=public --watch-path=locales src/main.js",
+    "lint": "eslint .",
+    "test": "node --test \"tests/unit/**/*.test.js\" \"tests/integration/**/*.test.js\"",
+    "test:e2e": "playwright test",
+    "screenshots": "node scripts/screenshots.js",
+    "check:legacy": "node scripts/check-legacy.js",
+    "check:budget": "node scripts/check-budget.js",
+    "check:manifest": "node scripts/check-manifest.js",
+    "brand": "node scripts/generate-brand-images.js",
+    "ci": "npm run lint && npm test && npm run check:legacy && npm run check:budget && npm run check:manifest"
+  },
+  "dependencies": {
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@playwright/test": "1.57.0",
+    "acorn": "8.15.0",
+    "eslint": "9.39.5",
+    "globals": "17.0.0",
+    "jsqr": "1.4.0"
+  }
+}
