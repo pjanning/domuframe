@@ -1,7 +1,8 @@
 # Implementation status
 
-Last update: 2026-12-02 · Version **0.10.0** (unreleased, experimental).
-Not published yet. Licence MIT; repository `github.com/pjanning/domuframe`.
+Last update: 2026-12-03 · Version **0.10.0** (unreleased, experimental).
+Source on GitHub (`github.com/pjanning/domuframe`, still private); no
+images published yet. Licence MIT.
 
 ## Milestones
 
@@ -24,7 +25,7 @@ All commands in `domuframe/` unless noted.
 |---|---|
 | `npm ci` | lockfile consistent |
 | `npm run lint` | 0 problems |
-| `npm test` | **227 tests pass** (unit + integration) |
+| `npm test` | **229 tests pass** (unit + integration) |
 | `npm run check:legacy` | 6 display scripts + bundle parse as ES5; CSS/views clean |
 | `npm run check:budget` | 14.2 KiB gzip (`flur`), 13.7 KiB (`kueche`), budget 50 KiB |
 | `npm run check:manifest` | pass (amd64, ingress 8099, display port 8090/tcp) |
@@ -33,8 +34,9 @@ All commands in `domuframe/` unless noted.
 | Reproducible build (`docker buildx … rewrite-timestamp=true`, twice, no cache) | byte-identical OCI archives |
 | Container smoke, app runtime | display 200, admin from non-Supervisor source 403, dev overrides refused, SIGTERM → exit 0 |
 
-The GitHub workflows (`ci.yaml`, `release.yaml`) have **not run yet** (no
-remote). The arm64 image is built only in CI (no local emulation).
+GitHub CI (`ci.yaml`: tests, amd64 container smoke, emulated arm64 container
+smoke) passed on the first push (2026-12-03, reported by the owner). The
+release workflow has not run yet. Actions are pinned to commit SHAs.
 
 ## Measurements
 
@@ -63,9 +65,10 @@ remote). The arm64 image is built only in CI (no local emulation).
    restore, uninstall behaviour.
 3. **DST**: observe all-day and timed events across a real DST change
    (next: 2027-03-28).
-4. **Publication**: create the GitHub repository, push the prepared clean
-   history, enable private vulnerability reporting, let CI run once, then
-   pin the GitHub Actions to commit SHAs.
+4. **First release**: owner steps 1–7 in
+   [docs/development/release.md](development/release.md#first-release-owner-steps-in-order)
+   (public repository, vulnerability reporting, `release` environment,
+   tag, package visibility, `image` in the manifest).
 5. **Cast** (deferred): requires HTTPS reachability, preferably without
    DashCast (ROADMAP).
 

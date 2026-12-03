@@ -3,10 +3,9 @@
 # - the tag must equal the version in domuframe/config.yaml and package.json,
 # - the publish job needs the repository variable RELEASE_ENABLED=true AND
 #   the protected GitHub environment "release" (configure required reviewers),
-# - nothing is published before owner, licence and repository URL are
-#   confirmed (docs/development/release.md).
-# TODO(release-engineering): pin actions to reviewed commit SHAs once the
-# repository owner is known.
+# - publishing needs explicit owner approval (docs/development/release.md).
+# Third-party actions are pinned to full commit SHAs (tag in the comment);
+# update them deliberately, one reviewed commit per bump.
 name: Release
 
 on:
@@ -28,8 +27,8 @@ jobs:
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24.13.0
           cache: npm
@@ -62,9 +61,9 @@ jobs:
           - arch: aarch64
             platform: linux/arm64
     steps:
-      - uses: actions/checkout@v4
-      - uses: docker/setup-qemu-action@v3
-      - uses: docker/setup-buildx-action@v3
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3.7.0
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
       - name: Build image (OCI archive, fixed timestamps)
         run: |
           epoch=$(git log -1 --format=%ct)
@@ -73,7 +72,7 @@ jobs:
             --build-arg BUILD_VERSION=${{ needs.verify.outputs.version }} \
             --output type=oci,dest=domuframe-${{ matrix.arch }}.tar,rewrite-timestamp=true domuframe
           sha256sum domuframe-${{ matrix.arch }}.tar | tee domuframe-${{ matrix.arch }}.sha256
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: image-${{ matrix.arch }}
           path: domuframe-${{ matrix.arch }}.*
@@ -89,10 +88,10 @@ jobs:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: docker/setup-qemu-action@v3
-      - uses: docker/setup-buildx-action@v3
-      - uses: docker/login-action@v3
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3.7.0
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}

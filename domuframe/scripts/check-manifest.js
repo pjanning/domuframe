@@ -54,7 +54,13 @@ const portKeys = Object.keys(ports);
 if (portKeys.length !== 1 || portKeys[0] !== '8090/tcp') fail('config.yaml: only 8090/tcp may be declared as a port');
 if (Object.keys(ports).some((k) => k.startsWith('8099'))) fail('config.yaml: the ingress port must never be published');
 if (!manifest.ports_description?.['8090/tcp']) fail('config.yaml: ports_description for 8090/tcp missing');
-if (manifest.image !== undefined) fail('config.yaml: "image" only once release images exist (local build first)');
+// Prebuilt images: only the project's own GHCR namespace, derived from the
+// repository URL, in Home Assistant's per-architecture naming (release.md).
+const owner = /^https:\/\/github\.com\/([\w-]+)\/domuframe$/.exec(String(manifest.url ?? ''))?.[1]?.toLowerCase();
+if (!owner) fail('config.yaml: url must be https://github.com/<owner>/domuframe');
+if (manifest.image !== undefined && manifest.image !== `ghcr.io/${owner}/{arch}-domuframe`) {
+  fail(`config.yaml: image must be "ghcr.io/${owner}/{arch}-domuframe" (or absent for local builds)`);
+}
 
 for (const lang of ['en', 'de']) {
   const file = path.join(APP, 'translations', `${lang}.yaml`);

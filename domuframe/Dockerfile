@@ -36,6 +36,9 @@ LABEL io.hass.type="addon" \
       io.hass.version="${BUILD_VERSION}" \
       io.hass.arch="${BUILD_ARCH}" \
       org.opencontainers.image.title="DomuFrame" \
-      org.opencontainers.image.description="Lightweight household displays for Home Assistant"
+      org.opencontainers.image.description="Lightweight household displays for Home Assistant" \
+      org.opencontainers.image.version="${BUILD_VERSION}" \
+      org.opencontainers.image.licenses="MIT" \
+      org.opencontainers.image.source="https://github.com/pjanning/domuframe"
 
 CMD ["node", "src/main.js"]

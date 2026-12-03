@@ -16,6 +16,9 @@ All notable changes to the DomuFrame Home Assistant app. The format follows
 ### Changed
 - Documentation prepared for publication (README, status report, German
   user docs, issue and pull request templates).
+- GitHub Actions pinned to commit SHAs (guarded by a test); image labels
+  for licence, version and source repository; the manifest check accepts
+  `image: ghcr.io/<owner>/{arch}-domuframe` for prebuilt images.
 
 ## 0.9.0 — 2026-12-02 (unreleased, experimental)
 
