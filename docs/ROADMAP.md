@@ -33,11 +33,10 @@ Every milestone: tests, lint, build output, status report, documentation update,
   (locked), arm64 CI job, diagnostics mode, soak test, compatibility matrix,
   release checklist and rollback guide. Pending human items: MEDION test,
   HAOS restart/backup/restore/uninstall checks, owner and licence.
-- Cast (deferred by user decision 2026-12-02): requirement **without
-  DashCast**. Options to evaluate: (a) own Cast receiver app (Google Cast
-  SDK registration, receiver hosted via HTTPS), (b) Home Assistant's built-in
-  cast of a dashboard that embeds DomuFrame. Both need DomuFrame reachable
-  via HTTPS with a certificate trusted by the device (mixed content).
-  Test devices available: Google Nest Hub, Lenovo Smart Display 10.
+- Cast without DashCast: design proposed in ADR 0015 (project-owned
+  published receiver app on GitHub Pages, Cast sender in DomuFrame,
+  read-only cast sessions over HTTPS). Next: owner decisions and a hardware
+  spike with an unpublished app ID on the test devices (Google Nest Hub,
+  Lenovo Smart Display 10).
 - Constraint for M2 (ADR 0004): live data must not be served to displays
   before per-display enrolment (M3) or an equivalent credential exists.

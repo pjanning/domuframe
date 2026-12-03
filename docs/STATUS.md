@@ -69,8 +69,10 @@ release workflow has not run yet. Actions are pinned to commit SHAs.
    [docs/development/release.md](development/release.md#first-release-owner-steps-in-order)
    (public repository, vulnerability reporting, `release` environment,
    tag, package visibility, `image` in the manifest).
-5. **Cast** (deferred): requires HTTPS reachability, preferably without
-   DashCast (ROADMAP).
+5. **Cast** without DashCast: design proposed in
+   [ADR 0015](adr/0015-cast-without-dashcast.md); waiting for owner
+   decisions (Cast developer account, GitHub Pages, public display
+   hostname) and a hardware spike.
 
 ## Defaults and assumptions
 - Node.js 24 LTS, Alpine base image pinned by digest (ADR 0005); one runtime
