@@ -280,7 +280,7 @@ Profile, getrennte Datenfreigaben, mehrere Displays ohne zusätzliche HA-Polling
 Profile und Entitäten verwalten, Vorschau, Verbindungsstatus, Validierung, sichere Speicherung und Ingress. Aktionsbuttons samt Zustandsanzeige, Bestätigung und Sicherheitsprüfungen implementieren. Konfiguration exportieren ohne Secrets. YAML bleibt auch ohne Admin-UI nutzbar.
 
 ### Explizit nicht V1
-Terminbearbeitung, Einkaufsliste, Aufgabenverwaltung, beliebige Lovelace-Karten, Kamerastreams, eigener Cast-Receiver, Cloud-Sync, beliebige Smart-Home-Service-Aufrufe außerhalb der Aktions-Allowlist, KI-Funktionen. Später nur nach Bedarf ergänzen.
+Terminbearbeitung, Einkaufsliste, Aufgabenverwaltung, beliebige Lovelace-Karten, Kamerastreams (Ausnahme: ausgelöste Kamerakarten, ADR 0016), eigener Cast-Receiver (Ausnahme: ADR 0015), Cloud-Sync, beliebige Smart-Home-Service-Aufrufe außerhalb der Aktions-Allowlist, KI-Funktionen. Später nur nach Bedarf ergänzen.
 
 ## 14. Tests und Definition of Done
 - Unit: Zeitfenster, Monatsgrenzen, Schaltjahr, DST, ganztägige/exklusive Enddaten, mehrtägige Termine, Priorisierung, Hysterese, Schema, Entity-Status unknown/unavailable.

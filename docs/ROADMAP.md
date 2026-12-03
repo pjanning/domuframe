@@ -38,5 +38,18 @@ Every milestone: tests, lint, build output, status report, documentation update,
   read-only cast sessions over HTTPS). Next: owner decisions and a hardware
   spike with an unpublished app ID on the test devices (Google Nest Hub,
   Lenovo Smart Display 10).
+- Camera cards (ADR 0016, accepted 2026-12-03, not implemented): camera
+  overlay triggered by HA entities or a `domuframe_camera` event, snapshot
+  or MJPEG per display, door/garage (open/close) only inside an active card.
+  Slices: triggers + snapshot card, MJPEG, sensitive actions, hardware.
 - Constraint for M2 (ADR 0004): live data must not be served to displays
   before per-display enrolment (M3) or an equivalent credential exists.
+
+## Deferred ideas (not scheduled)
+- Timer/alarm widget for Google Assistant timers (owner preference,
+  2026-12-03): read the timer and alarm sensors of the unofficial HACS
+  integration "Google Home" through Home Assistant and show a live
+  countdown. DomuFrame never handles Google credentials; the integration is
+  documented as unsupported and may break with Google firmware changes.
+  Native `timer.*` entities are the supported fallback. Needs its own ADR;
+  context in ADR 0015 ("Assistant timers, alarms and reminders").

@@ -38,6 +38,27 @@ browser tests are listed separately and never replace device tests
 
 Nothing measured in diagnostics mode is sent anywhere.
 
+## Cast spike checklist (Nest Hub, Lenovo Smart Display)
+
+Not runnable by end users yet: needs the unpublished receiver app and a
+registered device ([cast-receiver.md](../development/cast-receiver.md)).
+Record per device and firmware version; questions from ADR 0015.
+
+| # | Test | Pass if |
+|---|---|---|
+| 1 | Receiver showing a display page for 24 h | still shown, no idle exit, no ambient mode |
+| 2 | Re-launch and device reboot | cast session cookie still valid |
+| 3 | Touch: month navigation in the calendar | taps reach the page |
+| 4 | Lenovo Smart Display 10 | receiver SDK and ES5 display load |
+| 5a | User stops the cast (touch / Google Home app) | DomuFrame does not re-launch until the next window |
+| 5b | Another app is cast | DomuFrame does not take over (unless `takeover`) |
+| 6a | "Hey Google, set a timer for 1 minute" while DomuFrame is shown | timer starts; note whether a countdown is visible |
+| 6b | Timer rings | alert audible with overlay; DomuFrame still running afterwards |
+| 6c | Ringing timer silenced with "Hey Google, stop" | only the alert stops; note if the cast ends |
+| 6d | Ringing timer dismissed by touch | only the alert stops; note if the cast ends |
+| 6e | Alarm and reminder ring | as 6b–6d |
+| 6f | "Hey Google, stop" with no alert ringing | note whether the cast ends |
+
 ## Server stability (soak test)
 
 `node --expose-gc scripts/soak.js <minutes> <displays>` runs the server with

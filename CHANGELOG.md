@@ -9,6 +9,11 @@ The app changelog shown in Home Assistant is maintained in
 - Cast without DashCast proposed (ADR 0015); static Cast receiver page in
   `cast/receiver/` with unit tests and a GitHub Pages workflow
   (unverified on devices, sender not implemented).
+- ADR 0016 (accepted, not implemented): camera cards triggered by Home
+  Assistant entities or events, snapshot/MJPEG per display, door/garage
+  (open/close) actions only inside an active camera card.
+- ADR 0015: Assistant timers/alarms vs. the Cast session (keep-alive stop
+  risk and mitigations); Cast spike checklist in the compatibility docs.
 
 ## 2026-12-02
 - Documentation reworked for publication: README, status report without

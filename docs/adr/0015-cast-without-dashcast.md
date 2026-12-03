@@ -85,6 +85,32 @@ verified on a device yet):
   **unverified on devices**; sender and cast sessions not implemented.
   Maintainer steps: [docs/development/cast-receiver.md](../development/cast-receiver.md).
 
+## Assistant timers, alarms and reminders
+Timers, alarms and reminders belong to the Assistant in the device
+firmware, not to the running Cast app; a receiver page cannot read, block
+or show them. Expected (unverified) behaviour while the receiver runs:
+they still ring with a system overlay and answer voice queries, but the
+countdown normally shown on the home/ambient screen is not visible.
+
+Risk: the keep-alive image makes the session look like active media
+playback. "Hey Google, stop" (said to silence a ringing timer) or a media
+stop may then also end the receiver. Under the takeover rule above that
+would count as a user stop and keep the display away until the next
+scheduled window, although nobody wanted to stop it.
+
+Mitigations, decided after spike question 6:
+- If `disableIdleTimeout` alone keeps the receiver alive, drop the media
+  keep-alive so the session has no media to stop.
+- Otherwise the sender distinguishes the stop reason where the Cast
+  status allows it, and treats a stop that is not followed by another app
+  as transient: re-launch after a short back-off (e.g. 2 minutes, at most
+  a few times per window) instead of pausing until the next window. A
+  stop followed by another app keeps the no-takeover rule.
+
+Showing the Assistant's own timers inside DomuFrame is out of scope for
+this ADR: Google offers no supported API for them. Timer display would go
+through Home Assistant entities and needs its own ADR.
+
 ## Spike before implementation (hardware, owner)
 With an **unpublished** app ID registered to the owner's devices:
 1. Does the receiver stay up 24 h (idle timeout, ambient mode, firmware)?
@@ -94,6 +120,10 @@ With an **unpublished** app ID registered to the owner's devices:
 4. Does the Lenovo Smart Display (no Google updates since 2023) run the
    receiver SDK and the ES5 display?
 5. Behaviour when the user stops the cast or another app is cast.
+6. Interaction with Assistant timers, alarms and reminders (see below):
+   do they still ring and show an overlay, is the countdown visible, and
+   does "Hey Google, stop" or dismissing a ringing timer end the cast
+   session or only the alert?
 Results go into docs/user/compatibility.md; the design above is adjusted
 before code is written.
 

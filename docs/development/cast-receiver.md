@@ -44,4 +44,5 @@ sender once published.
 Until the sender exists, launch the receiver from a desktop Chrome sender
 page or a small script, then send `show` with a test HTTPS URL. Record for
 each device (Nest Hub, Lenovo Smart Display 10) the questions listed in
-ADR 0015 in [docs/user/compatibility.md](../user/compatibility.md).
+ADR 0015 in [docs/user/compatibility.md](../user/compatibility.md), using
+the checklist there (it includes the timer/alarm cases).

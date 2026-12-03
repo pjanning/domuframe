@@ -73,6 +73,9 @@ release workflow has not run yet. Actions are pinned to commit SHAs.
    [ADR 0015](adr/0015-cast-without-dashcast.md); waiting for owner
    decisions (Cast developer account, GitHub Pages, public display
    hostname) and a hardware spike.
+6. **Camera cards**: decisions recorded in
+   [ADR 0016](adr/0016-camera-cards-and-sensitive-actions.md); not
+   implemented. Later: latency and MJPEG on the MEDION tablet.
 
 ## Defaults and assumptions
 - Node.js 24 LTS, Alpine base image pinned by digest (ADR 0005); one runtime
