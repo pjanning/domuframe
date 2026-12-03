@@ -78,6 +78,13 @@ verified on a device yet):
    in live mode and token hashing apply. Documented as an explicit owner
    decision in the user docs.
 
+## Implementation state
+- 2026-12-03: owner agreed to register the Cast developer account and to a
+  public display hostname through the tunnel. Receiver page
+  (`cast/receiver/`, Pages workflow, unit tests) implemented,
+  **unverified on devices**; sender and cast sessions not implemented.
+  Maintainer steps: [docs/development/cast-receiver.md](../development/cast-receiver.md).
+
 ## Spike before implementation (hardware, owner)
 With an **unpublished** app ID registered to the owner's devices:
 1. Does the receiver stay up 24 h (idle timeout, ambient mode, firmware)?

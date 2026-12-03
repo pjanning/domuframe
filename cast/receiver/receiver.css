@@ -1,0 +1,52 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #101418;
+  color: #e8ecef;
+  font-family: Roboto, Arial, sans-serif;
+}
+
+.status {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  margin-top: -40px;
+  text-align: center;
+}
+
+.brand {
+  display: block;
+  font-size: 36px;
+  font-weight: 300;
+}
+
+.message {
+  display: block;
+  margin-top: 12px;
+  font-size: 18px;
+  opacity: 0.7;
+}
+
+.frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #101418;
+}
+
+.frame[hidden],
+.status[hidden] {
+  display: none;
+}
+
+/* The player only plays the invisible keep-alive image. */
+.player {
+  display: none;
+}

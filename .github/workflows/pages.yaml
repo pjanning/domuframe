@@ -1,0 +1,42 @@
+# Publishes the static Cast receiver (cast/receiver) to GitHub Pages
+# (ADR 0015). Requires Settings -> Pages -> Source: "GitHub Actions".
+# The receiver URL registered in the Google Cast console is
+# https://<owner>.github.io/domuframe/receiver/
+name: Cast receiver (Pages)
+
+on:
+  push:
+    branches: [main]
+    paths: ['cast/receiver/**', '.github/workflows/pages.yaml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy receiver
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}receiver/
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Assemble site
+        run: |
+          mkdir -p _site/receiver
+          cp cast/receiver/index.html cast/receiver/receiver.js cast/receiver/receiver.css cast/receiver/keepalive.png _site/receiver/
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

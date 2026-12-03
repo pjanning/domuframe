@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>DomuFrame</title>
+<link rel="stylesheet" href="receiver.css">
+<!-- Google requires the receiver SDK to be loaded from gstatic (ADR 0015). -->
+<script src="https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
+</head>
+<body>
+<div id="status" class="status"><span class="brand">DomuFrame</span><span id="message" class="message">Waiting for display address…</span></div>
+<iframe id="frame" class="frame" title="DomuFrame display" allow="" hidden></iframe>
+<cast-media-player id="player" class="player"></cast-media-player>
+<script src="receiver.js"></script>
+</body>
+</html>

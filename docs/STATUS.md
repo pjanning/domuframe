@@ -25,7 +25,7 @@ All commands in `domuframe/` unless noted.
 |---|---|
 | `npm ci` | lockfile consistent |
 | `npm run lint` | 0 problems |
-| `npm test` | **229 tests pass** (unit + integration) |
+| `npm test` | **233 tests pass** (unit + integration) |
 | `npm run check:legacy` | 6 display scripts + bundle parse as ES5; CSS/views clean |
 | `npm run check:budget` | 14.2 KiB gzip (`flur`), 13.7 KiB (`kueche`), budget 50 KiB |
 | `npm run check:manifest` | pass (amd64, ingress 8099, display port 8090/tcp) |

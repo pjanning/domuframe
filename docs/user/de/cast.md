@@ -1,8 +1,9 @@
 # Google Cast / Nest Hub
 
-**Noch nicht verfügbar** (zurückgestellt, siehe ROADMAP). DomuFrame enthält
-keinen Cast-Empfänger, und Cast-Geräte können beliebige Webseiten nicht von
-sich aus öffnen.
+**Noch nicht verfügbar.** Ein Cast-Weg ohne DashCast ist in Vorbereitung
+(ADR 0015: eigene Empfänger-App, von DomuFrame gestartet, nur lesende
+Cast-Sitzungen über HTTPS). Cast-Geräte können beliebige Webseiten nicht
+von sich aus öffnen.
 
 ## Aktueller Stand
 - Der `cast`-Block eines Display-Profils (`enabled`, `mediaPlayer`) wird
